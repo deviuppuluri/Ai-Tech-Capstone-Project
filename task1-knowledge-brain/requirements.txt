@@ -13,11 +13,12 @@ lxml==5.3.0
 aiofiles==24.1.0
 
 # Vector DB & Embeddings
-pgvector==0.3.7
+pgvector>=0.3.6
 asyncpg==0.29.0
 sqlalchemy==2.0.36
-sentence-transformers==3.3.0
-torch==2.5.1
+sentence-transformers>=3.0.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
 
 # Image processing
 pillow==11.0.0
