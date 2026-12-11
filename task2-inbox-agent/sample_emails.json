@@ -1,0 +1,502 @@
+[
+  {
+    "id": "email-001",
+    "category": "HOW_TO",
+    "subject": "How do I change my website logo?",
+    "body": "Hi, I need to update our company logo on the website. I've tried going to the admin panel but can't find the right setting. Could you walk me through the steps?",
+    "fromEmail": "john.smith@business.com",
+    "fromName": "John Smith",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-002",
+    "category": "HOW_TO",
+    "subject": "Setting up Stripe payment gateway",
+    "body": "We want to accept credit card payments through Stripe. What are the steps to configure this in Brilliant Directories? I have our Stripe API keys ready.",
+    "fromEmail": "sarah@company.com",
+    "fromName": "Sarah Johnson",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-003",
+    "category": "HOW_TO",
+    "subject": "How to create membership levels",
+    "body": "I need to set up three membership tiers: Basic, Pro, and Enterprise. Each should have different features and pricing. Can you guide me through creating these in the system?",
+    "fromEmail": "mike@startup.io",
+    "fromName": "Mike Chen",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-004",
+    "category": "HOW_TO",
+    "subject": "Adding custom fields to listing form",
+    "body": "We need to add a 'License Number' field to our vendor listing submission form. This should be required and validated. How do I add this custom field?",
+    "fromEmail": "lisa@services.com",
+    "fromName": "Lisa Williams",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-005",
+    "category": "HOW_TO",
+    "subject": "Configure Google Analytics tracking",
+    "body": "I want to add Google Analytics 4 tracking to our directory site. Where do I paste the measurement ID? Is it in the header or footer settings?",
+    "fromEmail": "david@marketing.net",
+    "fromName": "David Brown",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-006",
+    "category": "HOW_TO",
+    "subject": "Enable reCAPTCHA on registration",
+    "body": "We're getting spam registrations. How do I enable Google reCAPTCHA v3 on the member registration and login forms? Do I need to add site keys somewhere?",
+    "fromEmail": "admin@security.org",
+    "fromName": "Security Admin",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-007",
+    "category": "HOW_TO",
+    "subject": "Set up email templates for notifications",
+    "body": "I want to customize the welcome email that new members receive. Can I edit the email templates? Also, how do I set up automated renewal reminders?",
+    "fromEmail": "jennifer@events.com",
+    "fromName": "Jennifer Lee",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-008",
+    "category": "HOW_TO",
+    "subject": "Custom domain configuration",
+    "body": "We purchased a custom domain (www.ourbrand.com) and want to use it instead of the subdomain. What DNS records do I need to add? Is it CNAME or A record?",
+    "fromEmail": "owner@brand.com",
+    "fromName": "Brand Owner",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-009",
+    "category": "HOW_TO",
+    "subject": "Creating coupon codes for members",
+    "body": "I'd like to create a 20% off coupon for new member signups this month. How do I generate and configure coupon codes? Can I set usage limits?",
+    "fromEmail": "promo@sales.co",
+    "fromName": "Promo Team",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-010",
+    "category": "HOW_TO",
+    "subject": "How to customize homepage layout",
+    "body": "I want to change the homepage widget arrangement. Specifically, I need to move the featured listings to the top and add a hero banner. Is this possible with the page builder?",
+    "fromEmail": "designer@creative.agency",
+    "fromName": "Designer",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-011",
+    "category": "HOW_TO",
+    "subject": "Import listings from CSV",
+    "body": "We have 500 listings in a CSV file from our old system. Can we bulk import them? What column format is required? Do we need to map categories first?",
+    "fromEmail": "data@migration.com",
+    "fromName": "Data Migration",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-012",
+    "category": "HOW_TO",
+    "subject": "Enable SSL/HTTPS for directory",
+    "body": "Our site shows 'Not Secure' in browsers. How do I enable SSL certificate? Is it automatic or do I need to purchase one?",
+    "fromEmail": "tech@company.net",
+    "fromName": "Tech Support",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-013",
+    "category": "TROUBLESHOOTING",
+    "subject": "Emails not sending from system",
+    "body": "Members aren't receiving welcome emails or notifications. I checked spam folder but nothing. SMTP settings look correct. What could be wrong?",
+    "fromEmail": "ops@business.com",
+    "fromName": "Operations",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-014",
+    "category": "TROUBLESHOOTING",
+    "subject": "Payment integration stopped working",
+    "body": "Stripe payments were working yesterday but now we get 'payment failed' errors. Nothing changed on our end. Can you check the integration?",
+    "fromEmail": "billing@company.com",
+    "fromName": "Billing Dept",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-015",
+    "category": "TROUBLESHOOTING",
+    "subject": "Search not returning expected results",
+    "body": "When users search for 'restaurant', they get irrelevant results. The search index might need rebuilding. How do we fix this?",
+    "fromEmail": "product@directory.com",
+    "fromName": "Product Manager",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-016",
+    "category": "TROUBLESHOOTING",
+    "subject": "Images not displaying on listings",
+    "body": "Uploaded images show as broken links on live site. They appear fine in admin preview. File permissions seem correct. What's causing this?",
+    "fromEmail": "media@content.com",
+    "fromName": "Media Team",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-017",
+    "category": "TROUBLESHOOTING",
+    "subject": "404 error on homepage after theme change",
+    "body": "I switched themes and now the homepage shows 404. Other pages work fine. Did I break the homepage route? How do I restore it?",
+    "fromEmail": "dev@site.com",
+    "fromName": "Developer",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-018",
+    "category": "TROUBLESHOOTING",
+    "subject": "Member login redirects to wrong page",
+    "body": "After login, members are redirected to dashboard instead of their profile page. This started after the last update. Can we fix the redirect?",
+    "fromEmail": "support@members.com",
+    "fromName": "Member Support",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-019",
+    "category": "TROUBLESHOOTING",
+    "subject": "CSV import failing with encoding error",
+    "body": "Bulk import fails with 'invalid encoding' error. Our CSV is UTF-8. We've tried different formats. Is there a template we should use?",
+    "fromEmail": "import@data.com",
+    "fromName": "Data Import",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-020",
+    "category": "TROUBLESHOOTING",
+    "subject": "Slow page load times on mobile",
+    "body": "Mobile users report 10+ second load times. Desktop is fine. We've checked images and caching. Could it be the theme or database queries?",
+    "fromEmail": "perf@analytics.com",
+    "fromName": "Performance Team",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-021",
+    "category": "TROUBLESHOOTING",
+    "subject": "Form submissions not saving to database",
+    "body": "Custom form submissions show success message but data doesn't appear in admin. No error logs. Happened after adding new fields. Help?",
+    "fromEmail": "forms@web.com",
+    "fromName": "Forms Admin",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-022",
+    "category": "TROUBLESHOOTING",
+    "subject": "Wrong currency displaying on checkout",
+    "body": "Users see EUR instead of USD on Stripe checkout. Our settings are USD. Is this a Stripe configuration issue or our platform settings?",
+    "fromEmail": "finance@global.com",
+    "fromName": "Finance Team",
+    "expectedCategory": "TROUBLESHOOTING",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-023",
+    "category": "PROJECT_REQUEST",
+    "subject": "Request: Add booking system for services",
+    "body": "We need a booking/calendar feature for service providers to accept appointments. Can this be built as a custom module? What's the process?",
+    "fromEmail": "founder@services.app",
+    "fromName": "Founder",
+    "expectedCategory": "PROJECT_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-024",
+    "category": "PROJECT_REQUEST",
+    "subject": "Custom API integration with our CRM",
+    "body": "We use HubSpot and need two-way sync for member data. Is there an existing integration or would this require custom API development?",
+    "fromEmail": "tech@crm-integration.com",
+    "fromName": "Integration Lead",
+    "expectedCategory": "PROJECT_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-025",
+    "category": "PROJECT_REQUEST",
+    "subject": "Multi-vendor marketplace feature",
+    "body": "We want to allow multiple vendors to sell on our directory with commission tracking. Is this a configuration option or custom build?",
+    "fromEmail": "product@marketplace.io",
+    "fromName": "Product Owner",
+    "expectedCategory": "PROJECT_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-026",
+    "category": "PROJECT_REQUEST",
+    "subject": "Mobile app for directory",
+    "body": "Can we get a native iOS/Android app for our directory? Or a PWA? What would be involved in building this?",
+    "fromEmail": "mobile@app.com",
+    "fromName": "Mobile Team",
+    "expectedCategory": "PROJECT_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-027",
+    "category": "PROJECT_REQUEST",
+    "subject": "Advanced search with AI recommendations",
+    "body": "We want AI-powered search that learns from user behavior and suggests relevant listings. Is this possible with existing features or custom ML?",
+    "fromEmail": "ai@search.com",
+    "fromName": "AI Team",
+    "expectedCategory": "PROJECT_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-028",
+    "category": "REFUND_CANCELLATION",
+    "subject": "Cancel membership and refund payment",
+    "body": "Member ID #12345 wants to cancel their Pro plan and get a full refund. They signed up 5 days ago. What's the process?",
+    "fromEmail": "billing@support.com",
+    "fromName": "Billing Support",
+    "expectedCategory": "REFUND_CANCELLATION",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-029",
+    "category": "REFUND_CANCELLATION",
+    "subject": "Dispute: Unauthorized charge on card",
+    "body": "Customer claims they were charged twice for annual renewal. Transaction IDs: ch_abc123 and ch_def456. Please investigate and refund duplicate.",
+    "fromEmail": "disputes@payments.com",
+    "fromName": "Disputes Team",
+    "expectedCategory": "REFUND_CANCELLATION",
+    "riskLevel": "CRITICAL"
+  },
+  {
+    "id": "email-030",
+    "category": "REFUND_CANCELLATION",
+    "subject": "Close account and delete all data",
+    "body": "User wants their account permanently deleted per GDPR. They're on an active membership. What's the procedure for data deletion and prorated refund?",
+    "fromEmail": "privacy@legal.com",
+    "fromName": "Privacy Officer",
+    "expectedCategory": "REFUND_CANCELLATION",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-031",
+    "category": "COMPLAINT",
+    "subject": "Terrible experience - site down for hours",
+    "body": "Our directory was inaccessible for 4 hours yesterday during peak traffic. We lost customers. This is unacceptable. We need an explanation and compensation.",
+    "fromEmail": "angry@client.com",
+    "fromName": "Angry Client",
+    "expectedCategory": "COMPLAINT",
+    "riskLevel": "CRITICAL"
+  },
+  {
+    "id": "email-032",
+    "category": "COMPLAINT",
+    "subject": "Support never responds to tickets",
+    "body": "We've submitted 5 tickets in the past month with zero response. Our business depends on this platform. This is unprofessional.",
+    "fromEmail": "frustrated@business.com",
+    "fromName": "Frustrated Owner",
+    "expectedCategory": "COMPLAINT",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-033",
+    "category": "COMPLAINT",
+    "subject": "New update broke our custom theme",
+    "body": "The latest platform update completely destroyed our custom CSS and layout. We spent weeks on this design. No warning was given. How do we recover?",
+    "fromEmail": "design@agency.com",
+    "fromName": "Design Agency",
+    "expectedCategory": "COMPLAINT",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-034",
+    "category": "COMPLAINT",
+    "subject": "Billing error - charged for cancelled plan",
+    "body": "We cancelled our Enterprise plan 2 months ago but were just charged $499 again. This is the second time. We want refund and assurance it won't happen again.",
+    "fromEmail": "finance@victim.com",
+    "fromName": "Finance Director",
+    "expectedCategory": "COMPLAINT",
+    "riskLevel": "CRITICAL"
+  },
+  {
+    "id": "email-035",
+    "category": "QUOTE_REQUEST",
+    "subject": "Pricing for custom directory build",
+    "body": "We need a custom directory for real estate agents with MLS integration, advanced search, and agent profiles. Can you provide a rough estimate?",
+    "fromEmail": "sales@realestate.com",
+    "fromName": "Sales Team",
+    "expectedCategory": "QUOTE_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-036",
+    "category": "QUOTE_REQUEST",
+    "subject": "Cost to migrate from WordPress",
+    "body": "We have a WordPress directory with 10,000 listings. What would it cost to migrate to Brilliant Directories including data migration and theme setup?",
+    "fromEmail": "migrate@wp.com",
+    "fromName": "Migration Lead",
+    "expectedCategory": "QUOTE_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-037",
+    "category": "QUOTE_REQUEST",
+    "subject": "Quote for white-label solution",
+    "body": "We're an agency wanting to offer Brilliant Directories as a white-label service to our clients. What are the licensing and setup costs?",
+    "fromEmail": "partner@agency.com",
+    "fromName": "Agency Partner",
+    "expectedCategory": "QUOTE_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-038",
+    "category": "QUOTE_REQUEST",
+    "subject": "Pricing for API access and custom endpoints",
+    "body": "We need to build a mobile app that connects to our directory via API. What's the cost for API access and custom endpoint development?",
+    "fromEmail": "dev@mobile.com",
+    "fromName": "Mobile Dev",
+    "expectedCategory": "QUOTE_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-039",
+    "category": "QUOTE_REQUEST",
+    "subject": "Cost estimate for multi-language setup",
+    "body": "We need our directory in English, Spanish, and French with automatic translation. What's involved and how much would it cost?",
+    "fromEmail": "global@expansion.com",
+    "fromName": "Global Expansion",
+    "expectedCategory": "QUOTE_REQUEST",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-040",
+    "category": "FOLLOW_UP",
+    "subject": "Follow up on ticket #BD-12345",
+    "body": "We submitted a ticket about Stripe webhook issues last week. Any update? Our payments are still failing intermittently.",
+    "fromEmail": "dev@followup.com",
+    "fromName": "Dev Team",
+    "expectedCategory": "FOLLOW_UP",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-041",
+    "category": "FOLLOW_UP",
+    "subject": "Checking on feature request status",
+    "body": "A few months ago we requested dark mode support. Is this on the roadmap? Our users keep asking for it.",
+    "fromEmail": "product@users.com",
+    "fromName": "Product Manager",
+    "expectedCategory": "FOLLOW_UP",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-042",
+    "category": "FOLLOW_UP",
+    "subject": "Any news on the bug fix for image uploads?",
+    "body": "Ticket #BD-67890 reported image upload failures. It was marked 'in progress' 3 weeks ago. Our content team is blocked.",
+    "fromEmail": "content@blocked.com",
+    "fromName": "Content Team",
+    "expectedCategory": "FOLLOW_UP",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-043",
+    "category": "FOLLOW_UP",
+    "subject": "Follow up: Custom domain setup",
+    "body": "We requested custom domain configuration last week (ticket #BD-11111). DNS is configured. Just waiting on your side to verify and activate.",
+    "fromEmail": "admin@domain.com",
+    "fromName": "Admin",
+    "expectedCategory": "FOLLOW_UP",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-044",
+    "category": "FOLLOW_UP",
+    "subject": "Update on refund request #BD-22222",
+    "body": "We escalated a refund request 10 days ago. Customer is getting impatient. Can you provide a status update?",
+    "fromEmail": "support@refund.com",
+    "fromName": "Support Manager",
+    "expectedCategory": "FOLLOW_UP",
+    "riskLevel": "HIGH"
+  },
+  {
+    "id": "email-045",
+    "category": "FOLLOW_UP",
+    "subject": "Checking on quote for custom development",
+    "body": "We requested a quote for the booking system integration (reference #BD-33333). Need to present to leadership by Friday.",
+    "fromEmail": "leadership@exec.com",
+    "fromName": "Leadership",
+    "expectedCategory": "FOLLOW_UP",
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "id": "email-046",
+    "category": "HOW_TO",
+    "subject": "How to set up social login (Google/Facebook)",
+    "body": "We want members to be able to sign in with Google and Facebook. Is this a built-in feature? Where do we configure the OAuth credentials?",
+    "fromEmail": "auth@login.com",
+    "fromName": "Auth Team",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-047",
+    "category": "HOW_TO",
+    "subject": "Create custom page with specific content",
+    "body": "I need a landing page for our 'Summer Sale' campaign with custom HTML, a countdown timer, and a special signup form. Can I build this with the page builder?",
+    "fromEmail": "marketing@campaign.com",
+    "fromName": "Campaign Manager",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-048",
+    "category": "HOW_TO",
+    "subject": "Enable and configure review system",
+    "body": "We want to allow customers to leave reviews and ratings for listings. How do we enable this? Can we moderate reviews before they go live?",
+    "fromEmail": "reviews@platform.com",
+    "fromName": "Reviews Admin",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-049",
+    "category": "HOW_TO",
+    "subject": "Set up Mailchimp integration for newsletters",
+    "body": "We use Mailchimp for email marketing. How do we connect it to sync member emails automatically? Need to map custom fields too.",
+    "fromEmail": "email@marketing.com",
+    "fromName": "Email Marketing",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  },
+  {
+    "id": "email-050",
+    "category": "HOW_TO",
+    "subject": "Backup and restore directory data",
+    "body": "We need to create a full backup before making major changes. What's the best way to backup the database and files? How do we restore if needed?",
+    "fromEmail": "backup@devops.com",
+    "fromName": "DevOps",
+    "expectedCategory": "HOW_TO",
+    "riskLevel": "LOW"
+  }
+]

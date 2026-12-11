@@ -1,0 +1,165 @@
+// Task 2: Inbox Agent - Prisma Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EmailCategory {
+  HOW_TO
+  TROUBLESHOOTING
+  PROJECT_REQUEST
+  REFUND_CANCELLATION
+  COMPLAINT
+  QUOTE_REQUEST
+  FOLLOW_UP
+  OTHER
+}
+
+enum EmailRiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum DraftStatus {
+  GENERATED
+  APPROVED
+  EDITED
+  REJECTED
+  SENT
+  AUTO_SENT
+}
+
+enum ApprovalOutcome {
+  APPROVED
+  EDITED
+  REJECTED
+  EXPERT_NEEDED
+}
+
+model Email {
+  id            String       @id @default(cuid())
+  messageId     String       @unique
+  fromEmail     String
+  fromName      String?
+  toEmail       String
+  subject       String
+  bodyText      String
+  bodyHtml      String?
+  receivedAt    DateTime     @default(now())
+  category      EmailCategory
+  riskLevel     EmailRiskLevel @default(MEDIUM)
+  threadId      String?
+  inReplyTo     String?
+  references    String?
+  headers       Json?
+  processedAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  drafts        Draft[]
+  feedback      Feedback[]
+
+  @@index([receivedAt])
+  @@index([category])
+  @@index([threadId])
+}
+
+model Draft {
+  id              String       @id @default(cuid())
+  emailId         String
+  email           Email        @relation(fields: [emailId], references: [id], onDelete: Cascade)
+  category        EmailCategory
+  summary         String
+  suggestedReply  String
+  evidence        Json         // Knowledge Brain sources
+  riskLevel       EmailRiskLevel
+  requiresApproval Boolean     @default(true)
+  followUpDate    DateTime?
+  status          DraftStatus  @default(GENERATED)
+  modelVersion    String
+  promptVersion   String
+  generatedAt     DateTime     @default(now())
+  reviewedAt      DateTime?
+  sentAt          DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  feedback        Feedback?
+
+  @@index([emailId])
+  @@index([status])
+  @@index([generatedAt])
+}
+
+model Feedback {
+  id                String           @id @default(cuid())
+  emailId           String
+  email             Email            @relation(fields: [emailId], references: [id], onDelete: Cascade)
+  draftId           String?          @unique
+  draft             Draft?           @relation(fields: [draftId], references: [id], onDelete: SetNull)
+  originalDraft     String
+  finalReply        String
+  wasEdited         Boolean
+  editDistance      Float            // 0-1 similarity score
+  outcome           ApprovalOutcome
+  reviewerNotes     String?
+  category          EmailCategory
+  reviewerId        String
+  createdAt         DateTime         @default(now())
+
+  @@index([emailId])
+  @@index([draftId])
+  @@index([category])
+  @@index([createdAt])
+}
+
+model CategoryAutonomy {
+  id                    String   @id @default(cuid())
+  category              EmailCategory @unique
+  consecutiveApprovals  Int      @default(0)
+  isAutonomous          Boolean  @default(false)
+  lastResetAt           DateTime @default(now())
+  enabledAt             DateTime?
+  disabledAt            DateTime?
+  disableReason         String?
+  qualityThreshold      Float    @default(0.95) // Minimum quality score to maintain autonomy
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([category])
+}
+
+model KnowledgeQuery {
+  id              String   @id @default(cuid())
+  emailId         String
+  question        String
+  answer          String?
+  status          String   // answered, insufficient_evidence, error
+  confidence      Float?
+  sources         Json?
+  latencyMs       Int?
+  modelUsed       String?
+  createdAt       DateTime @default(now())
+
+  @@index([emailId])
+  @@index([createdAt])
+}
+
+model EmailTemplate {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  category    EmailCategory
+  subject     String
+  body        String
+  variables   Json?    // Template variables
+  isActive    Boolean  @default(true)
+  version     Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

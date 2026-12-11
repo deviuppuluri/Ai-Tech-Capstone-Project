@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with pgvector for Knowledge Brain
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ai-tech-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: knowledge_brain
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching and session storage
+  redis:
+    image: redis:7-alpine
+    container_name: ai-tech-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Task 1: Knowledge Brain API
+  knowledge-brain:
+    build:
+      context: ./task1-knowledge-brain
+      dockerfile: Dockerfile
+    container_name: ai-tech-knowledge-brain
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/knowledge_brain
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+      - CRAWL_DELAY_SECONDS=1.0
+      - MAX_CONCURRENT_REQUESTS=3
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./task1-knowledge-brain:/app
+    command: python -m app.main
+    restart: unless-stopped
+
+  # Task 2: Inbox Agent (Next.js)
+  inbox-agent:
+    build:
+      context: ./task2-inbox-agent
+      dockerfile: Dockerfile
+    container_name: ai-tech-inbox-agent
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/inbox_agent
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - KNOWLEDGE_BRAIN_URL=http://knowledge-brain:8000
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - knowledge-brain
+    volumes:
+      - ./task2-inbox-agent:/app
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+    restart: unless-stopped
+
+  # Task 3: Meeting to Scope API
+  meeting-to-scope:
+    build:
+      context: ./task3-meeting-to-scope
+      dockerfile: Dockerfile
+    container_name: ai-tech-meeting-to-scope
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/meeting_scope
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - KNOWLEDGE_BRAIN_URL=http://knowledge-brain:8000
+      - API_HOST=0.0.0.0
+      - API_PORT=8001
+    ports:
+      - "8001:8001"
+    depends_on:
+      - knowledge-brain
+    volumes:
+      - ./task3-meeting-to-scope:/app
+    command: python -m app.main
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: ai-tech-network
