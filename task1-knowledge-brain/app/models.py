@@ -168,3 +168,11 @@ class QueryLog(Base):
         Index("ix_query_logs_created", "created_at"),
         Index("ix_query_logs_status", "status"),
     )
+
+# ... [Keep all existing imports and classes] ...
+
+# ADD THIS TO THE END OF models.py:
+class EscalationStatus(PyEnum):
+    OPEN = "open"
+    ANSWERED = "answered"
+    CLOSED = "closed"
