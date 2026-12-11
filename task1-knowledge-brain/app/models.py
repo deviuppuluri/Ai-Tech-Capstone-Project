@@ -23,21 +23,32 @@ class IngestionStatus(PyEnum):
     SKIPPED = "skipped"
 
 
+class EscalationStatus(PyEnum):
+    OPEN = "open"
+    ANSWERED = "answered"
+    CLOSED = "closed"
+
+
+class QueryStatus(PyEnum):
+    ANSWERED = "answered"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    ERROR = "error"
+
+
 class Article(Base):
     __tablename__ = "articles"
 
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     url = Column(String(2048), unique=True, nullable=False, index=True)
     title = Column(String(512), nullable=False)
-    category = Column(String(256), nullable=True)  # Section/category from sitemap
-    folder = Column(String(256), nullable=True)     # Folder/topic
-    content_hash = Column(String(64), nullable=False, index=True)  # SHA256 of content
+    category = Column(String(256), nullable=True)
+    folder = Column(String(256), nullable=True)
+    content_hash = Column(String(64), nullable=False, index=True)
     last_modified = Column(DateTime(timezone=True), nullable=True)
     scraped_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     is_active = Column(Boolean, default=True, nullable=False, index=True)
 
-    # Relationships
     chunks = relationship("ArticleChunk", back_populates="article", cascade="all, delete-orphan")
     images = relationship("ArticleImage", back_populates="article", cascade="all, delete-orphan")
 
@@ -56,7 +67,7 @@ class ArticleChunk(Base):
     heading = Column(String(512), nullable=True)
     content = Column(Text, nullable=False)
     token_count = Column(Integer, nullable=False)
-    embedding = Column(Vector(384), nullable=True)  # pgvector
+    embedding = Column(Vector(384), nullable=True)
     char_start = Column(Integer, nullable=True)
     char_end = Column(Integer, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -77,14 +88,14 @@ class ArticleImage(Base):
     image_url = Column(String(2048), nullable=False)
     alt_text = Column(String(512), nullable=True)
     caption = Column(Text, nullable=True)
-    surrounding_text = Column(Text, nullable=True)  # Text before/after image
-    vision_description = Column(Text, nullable=True)  # LLM-generated description
+    surrounding_text = Column(Text, nullable=True)
+    vision_description = Column(Text, nullable=True)
     vision_confidence = Column(Float, nullable=True)
     vision_model = Column(String(128), nullable=True)
     processed_at = Column(DateTime(timezone=True), nullable=True)
     width = Column(Integer, nullable=True)
     height = Column(Integer, nullable=True)
-    content_hash = Column(String(64), nullable=True)  # For deduplication
+    content_hash = Column(String(64), nullable=True)
 
     article = relationship("Article", back_populates="images")
 
@@ -98,7 +109,7 @@ class IngestionJob(Base):
     __tablename__ = "ingestion_jobs"
 
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    job_type = Column(String(64), nullable=False)  # "full", "incremental", "retry"
+    job_type = Column(String(64), nullable=False)
     status = Column(SQLEnum(IngestionStatus), default=IngestionStatus.PENDING, nullable=False)
     total_pages = Column(Integer, default=0)
     processed_pages = Column(Integer, default=0)
@@ -138,10 +149,10 @@ class Escalation(Base):
 
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     question = Column(Text, nullable=False)
-    context = Column(JSON, nullable=True)  # Retrieved chunks, confidence, etc.
-    status = Column(String(32), default="open", nullable=False)  # open, answered, closed
+    context = Column(JSON, nullable=True)
+    status = Column(SQLEnum(EscalationStatus), default=EscalationStatus.OPEN, nullable=False)
     expert_answer = Column(Text, nullable=True)
-    expert_sources = Column(JSON, nullable=True)  # URLs, notes from expert
+    expert_sources = Column(JSON, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     answered_at = Column(DateTime(timezone=True), nullable=True)
     resolved_at = Column(DateTime(timezone=True), nullable=True)
@@ -157,9 +168,9 @@ class QueryLog(Base):
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     question = Column(Text, nullable=False)
     answer = Column(Text, nullable=True)
-    status = Column(String(32), nullable=False)  # answered, insufficient_evidence, error
+    status = Column(SQLEnum(QueryStatus), nullable=False)
     confidence = Column(Float, nullable=True)
-    sources = Column(JSON, nullable=True)  # List of {article_id, url, title, relevance}
+    sources = Column(JSON, nullable=True)
     latency_ms = Column(Integer, nullable=True)
     model_used = Column(String(128), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -168,11 +179,3 @@ class QueryLog(Base):
         Index("ix_query_logs_created", "created_at"),
         Index("ix_query_logs_status", "status"),
     )
-
-# ... [Keep all existing imports and classes] ...
-
-# ADD THIS TO THE END OF models.py:
-class EscalationStatus(PyEnum):
-    OPEN = "open"
-    ANSWERED = "answered"
-    CLOSED = "closed"
