@@ -2,26 +2,29 @@
 import { z } from 'zod';
 import OpenAI from 'openai';
 
-export const EmailCategorySchema = z.enum([
-  'HOW_TO',
-  'TROUBLESHOOTING',
-  'PROJECT_REQUEST',
-  'REFUND_CANCELLATION',
-  'COMPLAINT',
-  'QUOTE_REQUEST',
-  'FOLLOW_UP',
-  'OTHER',
-]);
+// Changed from 'type' to 'enum' to allow z.nativeEnum usage
+export enum EmailCategory {
+  HOW_TO = 'HOW_TO',
+  TROUBLESHOOTING = 'TROUBLESHOOTING',
+  PROJECT_REQUEST = 'PROJECT_REQUEST',
+  REFUND_CANCELLATION = 'REFUND_CANCELLATION',
+  COMPLAINT = 'COMPLAINT',
+  QUOTE_REQUEST = 'QUOTE_REQUEST',
+  FOLLOW_UP = 'FOLLOW_UP',
+  OTHER = 'OTHER',
+}
 
-export type EmailCategory = z.infer<typeof EmailCategorySchema>;
-
-export const EmailRiskLevelSchema = z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']);
-export type EmailRiskLevel = z.infer<typeof EmailRiskLevelSchema>;
+export enum EmailRiskLevel {
+  LOW = 'LOW',
+  MEDIUM = 'MEDIUM',
+  HIGH = 'HIGH',
+  CRITICAL = 'CRITICAL',
+}
 
 export const ClassificationResultSchema = z.object({
-  category: EmailCategorySchema,
+  category: z.nativeEnum(EmailCategory),
   confidence: z.number().min(0).max(1),
-  riskLevel: EmailRiskLevelSchema,
+  riskLevel: z.nativeEnum(EmailRiskLevel),
   reasoning: z.string(),
   keyEntities: z.array(z.string()),
   urgencyScore: z.number().min(0).max(1),
