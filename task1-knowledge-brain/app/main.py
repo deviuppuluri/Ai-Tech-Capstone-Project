@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 import logging
 import uuid
+import os
 
 from fastapi import FastAPI, HTTPException, Depends, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,9 +26,10 @@ from retrieval.rag import RAGPipeline
 from ingestion.crawler import PoliteCrawler
 from ingestion.sitemap import SitemapParser
 
-# Configure logging
+# FIX: Ensure logging level is a valid string
+log_level_str = str(settings.log_level).upper()
 logging.basicConfig(
-    level=getattr(logging, settings.log_level),
+    level=getattr(logging, log_level_str, logging.INFO),
     format='{"time": "%(asctime)s", "level": "%(levelname)s", "logger": "%(name)s", "message": "%(message)s"}',
 )
 logger = logging.getLogger(__name__)
@@ -61,7 +63,7 @@ app = FastAPI(
 # CORS for downstream tasks
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Configure appropriately for production
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -135,7 +137,6 @@ async def run_ingestion_job(job_id: str, job_type: str):
     try:
         async with PoliteCrawler(job_id) as crawler:
             if job_type == "full":
-                # For full crawl, we'd need to reset - simplified here
                 result = await crawler.crawl_incremental()
             else:
                 result = await crawler.crawl_incremental()
@@ -205,7 +206,7 @@ async def get_ingestion_summary():
             success=sum(1 for l in logs if l.status == IngestionStatus.COMPLETED),
             failed=sum(1 for l in logs if l.status in (IngestionStatus.FAILED,)),
             skipped_unchanged=sum(1 for l in logs if l.status == IngestionStatus.SKIPPED),
-            skipped_removed=0,  # Would need separate tracking
+            skipped_removed=0,
             errors=[l.last_error for l in logs if l.last_error],
         )
 
@@ -258,6 +259,7 @@ async def get_escalation(escalation_id: uuid.UUID):
 @app.post("/escalations/{escalation_id}/resolve", response_model=EscalationResponse)
 async def resolve_escalation(escalation_id: uuid.UUID, request: EscalationResolveRequest):
     """Resolve escalation with expert answer."""
+    from retrieval.rag import rag_pipeline
     success = await rag_pipeline.resolve_escalation(
         str(escalation_id),
         request.expert_answer,
@@ -304,7 +306,7 @@ async def get_stats():
         chunks_count = await session.execute(select(func.count(ArticleChunk.id)))
         images_count = await session.execute(select(func.count(ArticleImage.id)))
         escalations_open = await session.execute(
-            select(func.count(Escalation.id)).where(Escalation.status == "open")
+            select(func.count(Escalation.id)).where(Escalation.status == EscalationStatus.OPEN)
         )
         queries_today = await session.execute(
             select(func.count(QueryLog.id)).where(QueryLog.created_at >= datetime.utcnow().date())
@@ -326,5 +328,5 @@ if __name__ == "__main__":
         host=settings.api_host,
         port=settings.api_port,
         workers=settings.api_workers,
-        reload=True,
+        reload=False,
     )
