@@ -10,9 +10,14 @@ from app.models import Base
 
 logger = logging.getLogger(__name__)
 
+# Automatically fix database URL for asyncpg if standard postgresql:// is provided
+db_url = settings.database_url
+if db_url and db_url.startswith("postgresql://") and "+asyncpg" not in db_url:
+    db_url = db_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+
 # Create async engine
 engine = create_async_engine(
-    settings.database_url,
+    db_url,
     echo=settings.log_level == "DEBUG",
     poolclass=NullPool,  # Use NullPool for serverless/async compatibility
     connect_args={"server_settings": {"application_name": "knowledge_brain"}},
