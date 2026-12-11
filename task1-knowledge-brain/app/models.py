@@ -3,7 +3,8 @@ from sqlalchemy import (
     Column, String, Text, Integer, DateTime, Boolean, ForeignKey, Index, UniqueConstraint,
     JSON, ARRAY, Float, Enum as SQLEnum
 )
-from sqlalchemy.dialects.postgresql import UUID as PG_UUID, VECTOR
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy.sql import func
 from datetime import datetime
@@ -55,7 +56,7 @@ class ArticleChunk(Base):
     heading = Column(String(512), nullable=True)
     content = Column(Text, nullable=False)
     token_count = Column(Integer, nullable=False)
-    embedding = Column(VECTOR(384), nullable=True)  # pgvector
+    embedding = Column(Vector(384), nullable=True)  # pgvector
     char_start = Column(Integer, nullable=True)
     char_end = Column(Integer, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
