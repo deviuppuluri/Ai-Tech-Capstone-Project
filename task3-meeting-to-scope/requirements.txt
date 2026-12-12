@@ -23,7 +23,7 @@ pytest-asyncio==0.24.0
 pytest-cov==6.0.0
 
 # Type hints
-types-requests==2.32.0
+types-requests==2.27.31
 
 # Force binary wheels to avoid Rust build errors
 --prefer-binary
