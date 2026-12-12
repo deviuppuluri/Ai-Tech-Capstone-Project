@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: knowledge-brain-api
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: task1-knowledge-brain/Dockerfile
+    buildCommand: ""
+    startCommand: python -m app.main
+    healthCheckPath: /health
+    healthCheckTimeout: 30
+    restartPolicy: always
+    envVars:
+      - key: DATABASE_URL
+        value:postgresql+asyncpg://{{KNEX_DB_USER}}:{{KNEX_DB_PASSWORD}}@{{KNEX_DB_HOST}}:{{KNEX_DB_PORT}}/{{KNEX_DB_NAME}}
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+    autoDeploy: true
+    dependencies: []
+
+  - type: web
+    name: meeting-to-scope-api
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: task3-meeting-to-scope/Dockerfile
+    buildCommand: ""
+    startCommand: python -m app.main
+    healthCheckPath: /health
+    healthCheckTimeout: 30
+    restartPolicy: always
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+    autoDeploy: true
+    dependencies: []

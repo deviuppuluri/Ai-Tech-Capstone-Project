@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: meeting-to-scope
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: Dockerfile
+    buildCommand: ""
+    startCommand: python -m app.main
+    healthCheckPath: /health
+    healthCheckTimeout: 30
+    restartPolicy: always
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+    autoDeploy: true
