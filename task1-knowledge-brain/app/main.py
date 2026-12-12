@@ -4,6 +4,8 @@ from datetime import datetime
 from typing import Optional
 import logging
 import uuid
+import os
+from typing import Optional, Dict, Any, List
 
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,7 +16,11 @@ from app.config import settings
 from app.database import init_db, close_db, get_db_session
 from app.models import (
     Article, ArticleChunk, IngestionJob, IngestionPageLog,
+<<<<<<< HEAD
     ArticleImage, IngestionStatus, Escalation, EscalationStatus, QueryLog
+=======
+    IngestionStatus, Escalation, EscalationStatus, QueryLog, QueryStatus
+>>>>>>> origin/main
 )
 from app.schemas import (
     QueryRequest, QueryResponse, SourceResponse,
@@ -26,9 +32,10 @@ from retrieval.rag import RAGPipeline
 from ingestion.crawler import PoliteCrawler
 from ingestion.sitemap import SitemapParser
 
-# Configure logging
+# FIX: Ensure logging level is a valid string
+log_level_str = str(settings.log_level).upper()
 logging.basicConfig(
-    level=getattr(logging, settings.log_level),
+    level=getattr(logging, log_level_str, logging.INFO),
     format='{"time": "%(asctime)s", "level": "%(levelname)s", "logger": "%(name)s", "message": "%(message)s"}',
 )
 logger = logging.getLogger(__name__)
@@ -40,14 +47,10 @@ rag_pipeline = RAGPipeline()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan handler."""
-    # Startup
     logger.info("Starting Knowledge Brain API")
     await init_db()
     logger.info("Database initialized")
-
     yield
-
-    # Shutdown
     logger.info("Shutting down Knowledge Brain API")
     await close_db()
 
@@ -59,20 +62,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS for downstream tasks
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Configure appropriately for production
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# Health check
 @app.get("/health", response_model=HealthResponse)
 async def health_check():
-    """Health check endpoint."""
     return HealthResponse(
         status="healthy",
         version="1.0.0",
@@ -81,10 +81,8 @@ async def health_check():
     )
 
 
-# Query endpoint - main RAG interface
 @app.post("/query", response_model=QueryResponse)
 async def query_knowledge(request: QueryRequest):
-    """Answer a question using the knowledge base."""
     response = await rag_pipeline.answer(request.question, request.top_k)
 
     return QueryResponse(
@@ -108,10 +106,8 @@ async def query_knowledge(request: QueryRequest):
     )
 
 
-# Ingestion endpoints
 @app.post("/ingestion/run", response_model=IngestionRunResponse)
 async def run_ingestion(request: IngestionRunRequest, background_tasks: BackgroundTasks):
-    """Start an ingestion job."""
     async with get_db_session() as session:
         job = IngestionJob(
             job_type=request.job_type,
@@ -121,7 +117,6 @@ async def run_ingestion(request: IngestionRunRequest, background_tasks: Backgrou
         await session.commit()
         await session.refresh(job)
 
-    # Run in background
     background_tasks.add_task(run_ingestion_job, str(job.id), request.job_type)
 
     return IngestionRunResponse(
@@ -132,18 +127,11 @@ async def run_ingestion(request: IngestionRunRequest, background_tasks: Backgrou
 
 
 async def run_ingestion_job(job_id: str, job_type: str):
-    """Background task to run ingestion."""
     try:
         async with PoliteCrawler(job_id) as crawler:
-            if job_type == "full":
-                # For full crawl, we'd need to reset - simplified here
-                result = await crawler.crawl_incremental()
-            else:
-                result = await crawler.crawl_incremental()
-            logger.info(f"Ingestion job {job_id} completed: {result}")
+            await crawler.crawl_incremental()
     except Exception as e:
         logger.exception(f"Ingestion job {job_id} failed")
-        # Update job status to failed
         async with get_db_session() as session:
             result = await session.execute(
                 select(IngestionJob).where(IngestionJob.id == uuid.UUID(job_id))
@@ -158,7 +146,6 @@ async def run_ingestion_job(job_id: str, job_type: str):
 
 @app.get("/ingestion/status/{job_id}", response_model=IngestionStatusResponse)
 async def get_ingestion_status(job_id: uuid.UUID):
-    """Get ingestion job status."""
     async with get_db_session() as session:
         result = await session.execute(
             select(IngestionJob).where(IngestionJob.id == job_id)
@@ -182,7 +169,6 @@ async def get_ingestion_status(job_id: uuid.UUID):
 
 @app.get("/ingestion/summary", response_model=IngestionSummaryResponse)
 async def get_ingestion_summary():
-    """Get summary of latest ingestion job."""
     async with get_db_session() as session:
         result = await session.execute(
             select(IngestionJob)
@@ -195,7 +181,6 @@ async def get_ingestion_summary():
                 total=0, success=0, failed=0, skipped_unchanged=0, skipped_removed=0, errors=[]
             )
 
-        # Get page logs for this job
         logs_result = await session.execute(
             select(IngestionPageLog).where(IngestionPageLog.job_id == job.id)
         )
@@ -204,17 +189,15 @@ async def get_ingestion_summary():
         return IngestionSummaryResponse(
             total=len(logs),
             success=sum(1 for l in logs if l.status == IngestionStatus.COMPLETED),
-            failed=sum(1 for l in logs if l.status in (IngestionStatus.FAILED,)),
+            failed=sum(1 for l in logs if l.status == IngestionStatus.FAILED),
             skipped_unchanged=sum(1 for l in logs if l.status == IngestionStatus.SKIPPED),
-            skipped_removed=0,  # Would need separate tracking
+            skipped_removed=0,
             errors=[l.last_error for l in logs if l.last_error],
         )
 
 
-# Escalation endpoints
 @app.post("/escalations", response_model=EscalationCreateResponse)
 async def create_escalation(request: EscalationCreateRequest):
-    """Create a new escalation for human expert."""
     async with get_db_session() as session:
         escalation = Escalation(
             question=request.question,
@@ -234,7 +217,6 @@ async def create_escalation(request: EscalationCreateRequest):
 
 @app.get("/escalations/{escalation_id}", response_model=EscalationResponse)
 async def get_escalation(escalation_id: uuid.UUID):
-    """Get escalation details."""
     async with get_db_session() as session:
         result = await session.execute(
             select(Escalation).where(Escalation.id == escalation_id)
@@ -258,7 +240,6 @@ async def get_escalation(escalation_id: uuid.UUID):
 
 @app.post("/escalations/{escalation_id}/resolve", response_model=EscalationResponse)
 async def resolve_escalation(escalation_id: uuid.UUID, request: EscalationResolveRequest):
-    """Resolve escalation with expert answer."""
     success = await rag_pipeline.resolve_escalation(
         str(escalation_id),
         request.expert_answer,
@@ -270,13 +251,12 @@ async def resolve_escalation(escalation_id: uuid.UUID, request: EscalationResolv
     return await get_escalation(escalation_id)
 
 
-@app.get("/escalations", response_model=list[EscalationResponse])
+@app.get("/escalations", response_model=List[EscalationResponse])
 async def list_escalations(status: Optional[str] = None, limit: int = 50):
-    """List escalations."""
     async with get_db_session() as session:
         query = select(Escalation).order_by(Escalation.created_at.desc()).limit(limit)
         if status:
-            query = query.where(Escalation.status == status)
+            query = query.where(Escalation.status == EscalationStatus(status))
         result = await session.execute(query)
         escalations = list(result.scalars().all())
 
@@ -296,16 +276,14 @@ async def list_escalations(status: Optional[str] = None, limit: int = 50):
         ]
 
 
-# Stats endpoint
 @app.get("/stats")
 async def get_stats():
-    """Get knowledge base statistics."""
     async with get_db_session() as session:
         articles_count = await session.execute(select(func.count(Article.id)).where(Article.is_active == True))
         chunks_count = await session.execute(select(func.count(ArticleChunk.id)))
         images_count = await session.execute(select(func.count(ArticleImage.id)))
         escalations_open = await session.execute(
-            select(func.count(Escalation.id)).where(Escalation.status == "open")
+            select(func.count(Escalation.id)).where(Escalation.status == EscalationStatus.OPEN)
         )
         queries_today = await session.execute(
             select(func.count(QueryLog.id)).where(QueryLog.created_at >= datetime.utcnow().date())
@@ -327,5 +305,5 @@ if __name__ == "__main__":
         host=settings.api_host,
         port=settings.api_port,
         workers=settings.api_workers,
-        reload=True,
+        reload=False,
     )

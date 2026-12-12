@@ -275,11 +275,11 @@ export default function Dashboard() {
                             {new Date(draft.email.receivedAt).toLocaleString()}
                           </p>
                         </div>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1" title={draft.requiresApproval ? "Requires approval" : "Auto-send eligible"}>
                           {draft.requiresApproval ? (
-                            <AlertTriangle className="h-4 w-4 text-yellow-500" title="Requires approval" />
+                            <AlertTriangle className="h-4 w-4 text-yellow-500" />
                           ) : (
-                            <CheckCircle className="h-4 w-4 text-green-500" title="Auto-send eligible" />
+                            <CheckCircle className="h-4 w-4 text-green-500" />
                           )}
                           <span className="text-xs text-gray-500">
                             {(draft.confidence * 100).toFixed(0)}%

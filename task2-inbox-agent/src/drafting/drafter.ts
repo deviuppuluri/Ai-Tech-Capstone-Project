@@ -1,7 +1,7 @@
 // Task 2: Inbox Agent - Draft Generation
 import { z } from 'zod';
 import OpenAI from 'openai';
-import { KnowledgeBrainClient, QueryResponse, Source } from '../knowledge-client/knowledge-client';
+import { KnowledgeBrainClient, QueryResponse } from '../knowledge-client/knowledge-client';
 import { EmailCategory, EmailRiskLevel } from '../email/classifier';
 
 export const DraftSchema = z.object({
@@ -61,10 +61,7 @@ export class EmailDrafter {
     category: EmailCategory,
     riskLevel: EmailRiskLevel
   ): Promise<Draft> {
-    // 1. Query Knowledge Brain for relevant information
     const kbResponse = await this.queryKnowledgeBrain(subject, body, category);
-
-    // 2. Generate draft using evidence
     const draft = await this.createDraft(
       subject,
       body,
@@ -73,7 +70,6 @@ export class EmailDrafter {
       riskLevel,
       kbResponse
     );
-
     return draft;
   }
 
@@ -82,14 +78,11 @@ export class EmailDrafter {
     body: string,
     category: EmailCategory
   ): Promise<QueryResponse> {
-    // Construct question from email
     const question = `${subject}\n\n${body}`;
-
     try {
       return await this.knowledgeBrain.query(question, { top_k: 8 });
     } catch (error) {
       console.error('Knowledge Brain query failed:', error);
-      // Return empty response on failure
       return {
         answer: '',
         status: 'error',
@@ -149,11 +142,7 @@ Write the reply:`;
     });
 
     const suggestedReply = response.choices[0].message.content || '';
-
-    // Determine if approval required
     const requiresApproval = this.requiresApproval(category, riskLevel, kbResponse);
-
-    // Calculate follow-up date for certain categories
     const followUpDate = this.calculateFollowUp(category);
 
     return {
@@ -187,15 +176,12 @@ Write the reply:`;
     riskLevel: EmailRiskLevel,
     kbResponse: QueryResponse
   ): boolean {
-    // Always require approval for high-risk categories
     if (['REFUND_CANCELLATION', 'COMPLAINT', 'QUOTE_REQUEST', 'PROJECT_REQUEST'].includes(category)) {
       return true;
     }
-    // Require approval if knowledge base couldn't answer
     if (kbResponse.status !== 'answered' || kbResponse.confidence < 0.7) {
       return true;
     }
-    // Require approval for high/critical risk
     if (['HIGH', 'CRITICAL'].includes(riskLevel)) {
       return true;
     }

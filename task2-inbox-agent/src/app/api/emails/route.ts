@@ -1,17 +1,16 @@
 // Task 2: Inbox Agent - API Routes for Emails
 import { NextRequest, NextResponse } from 'next/server';
 import { emailProcessor } from '@/email/processor';
-import { feedbackService } from '@/feedback/feedback';
 import { z } from 'zod';
 
 const CreateEmailSchema = z.object({
   messageId: z.string(),
   fromEmail: z.string().email(),
-  fromName: z.string().optional(),
+  fromName: z.string().nullable().optional(),
   toEmail: z.string().email(),
   subject: z.string(),
   bodyText: z.string(),
-  bodyHtml: z.string().optional(),
+  bodyHtml: z.string().nullable().optional(),
   threadId: z.string().optional(),
   inReplyTo: z.string().optional(),
   references: z.string().optional(),
@@ -22,7 +21,11 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const data = CreateEmailSchema.parse(body);
 
-    const result = await emailProcessor.processEmail(data);
+    const result = await emailProcessor.processEmail({
+      ...data,
+      fromName: data.fromName ?? null,
+      bodyHtml: data.bodyHtml ?? null,
+    });
 
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
@@ -37,7 +40,6 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const status = searchParams.get('status');
     const limit = parseInt(searchParams.get('limit') || '50');
 
     const drafts = await emailProcessor.getPendingDrafts(limit);

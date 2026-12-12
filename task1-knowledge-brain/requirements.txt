@@ -1,45 +1,38 @@
-# Task 1: Knowledge Brain - Requirements
-# Core
 fastapi==0.115.0
 uvicorn[standard]==0.32.0
+<<<<<<< HEAD
 pydantic==2.7.0
+=======
+pydantic==2.9.2
+>>>>>>> origin/main
 pydantic-settings==2.6.0
 python-dotenv==1.0.1
-
-# Async HTTP & scraping
 httpx==0.28.0
 beautifulsoup4==4.12.3
 lxml==5.3.0
 aiofiles==24.1.0
-
-# Vector DB & Embeddings
 pgvector>=0.3.6
 asyncpg==0.29.0
 sqlalchemy==2.0.36
 sentence-transformers>=3.0.0
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch>=2.2.0
-
-# Image processing
 pillow==11.0.0
 openai==1.58.0
-
-# Scheduling
 apscheduler==3.10.4
-
-# Utilities
 python-json-logger==2.0.7
 tenacity==8.5.0
 tqdm==4.66.5
 xxhash==3.5.0
-
-# Evaluation
 pytest==8.3.4
 pytest-asyncio==0.24.0
 pytest-cov==6.0.0
+<<<<<<< HEAD
 
 # Type hints
 types-requests==2.32.0
 
 # Force binary wheels to avoid Rust build errors
 --prefer-binary
+=======
+>>>>>>> origin/main
