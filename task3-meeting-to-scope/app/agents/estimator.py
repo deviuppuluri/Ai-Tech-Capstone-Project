@@ -124,7 +124,7 @@ class EstimatorAgent:
         """Generate a task ID from a requirement ID."""
         return requirement_id.replace("REQ-", "TASK-", 1)
 
-    def estimate_project(self, requirements: List[Requirement], feast assessments: Dict[str, Any]) -> Dict[str, Any]:
+    def estimate_project(self, requirements: List[Requirement], feast_assessments: Dict[str, Any]) -> Dict[str, Any]:
         """Estimate entire project scope."""
         tasks = []
         total_low = 0
