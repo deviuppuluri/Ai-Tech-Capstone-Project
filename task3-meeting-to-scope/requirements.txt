@@ -1,13 +1,13 @@
 # Task 3: Meeting to Scope - Requirements
 # Core
-fastapi==0.110.0
-uvicorn[standard]==0.30.0
-pydantic==2.4.2
-pydantic-settings==2.3.3
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+pydantic==2.8.0
+pydantic-settings==2.5.2
 python-dotenv==1.0.1
 
 # HTTP Client
-httpx==0.25.2
+httpx==0.28.0
 
 # LLM
 openai==1.40.0
@@ -24,7 +24,3 @@ pytest-cov==4.1.0
 
 # Type hints
 types-requests==2.31.0
-
-# Force binary wheels to avoid Rust build errors
---only-binary=:all:
---prefer-binary
