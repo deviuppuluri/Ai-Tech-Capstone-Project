@@ -1,19 +1,20 @@
 # Task 1: Knowledge Brain - FastAPI Application
 from contextlib import asynccontextmanager
 from datetime import datetime
+from typing import Optional
 import logging
 import uuid
 
-from fastapi import FastAPI, HTTPException, Depends, BackgroundTasks
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.ext.asyncio import AsyncSession
+
 from sqlalchemy import select, func
 
 from app.config import settings
 from app.database import init_db, close_db, get_db_session
 from app.models import (
     Article, ArticleChunk, IngestionJob, IngestionPageLog,
-    IngestionStatus, Escalation, EscalationStatus, QueryLog
+    ArticleImage, IngestionStatus, Escalation, EscalationStatus, QueryLog
 )
 from app.schemas import (
     QueryRequest, QueryResponse, SourceResponse,
